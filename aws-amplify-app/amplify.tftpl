@@ -1,0 +1,15 @@
+
+version: 1.0
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - cd ${amplify_app_root}
+        - npx nx build ${nx_app_name}
+  artifacts:
+    baseDirectory: ${amplify_app_root}/dist/${nx_app_name}
+    files:
+      - '**/*'
