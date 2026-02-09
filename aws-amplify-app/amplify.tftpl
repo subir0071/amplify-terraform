@@ -1,15 +1,26 @@
-
 version: 1.0
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - npm ci
-    build:
-      commands:
-        - cd ${amplify_app_root}
-        - npx nx build ${nx_app_name}
-  artifacts:
-    baseDirectory: ${amplify_app_root}/dist/${nx_app_name}
-    files:
-      - '**/*'
+applications:
+  - appRoot: ${amplify_app_root}
+
+    backend:
+      phases:
+        build:
+          commands:
+            - npm ci --prefix ../.. --legacy-peer-deps
+            - cd ../..
+            - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+
+    frontend:
+      phases:
+        build:
+          commands:
+            - npx nx build ${nx_app_name} --configuration=production
+
+      artifacts:
+        baseDirectory: ../../dist/apps/${nx_app_name}/browser
+        files:
+          - '**/*'
+
+      cache:
+        paths:
+          - ../../node_modules/**/*

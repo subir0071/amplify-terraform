@@ -41,10 +41,3 @@ variable "region" {
   description = "AWS region to deploy the Amplify app"
   type        = string
 }
-
-variable "github_app_installation_token" {
-  description = "GitHub App installation token (optional). If set it will be used instead of github_token."
-  type        = string
-  sensitive   = true
-  default     = ""
-}
